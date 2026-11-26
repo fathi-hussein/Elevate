@@ -1351,3 +1351,12 @@ img {
 .category-card.active .card-link {
     color: var(--navy);
 }
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

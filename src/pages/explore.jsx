@@ -1,22 +1,45 @@
-import React, { useState, useMemo } from 'react';
-import { Search, RotateCcw, Compass, BookMarked, Sparkles } from 'lucide-react';
+import React, { useState, useMemo, useEffect  } from 'react';
+import { Search, RotateCcw, Compass, BookMarked, Sparkles,LoaderCircle,CircleAlert } from 'lucide-react';
 import CategoryCard from '../components/CatergoryCard';
 import ResourceCard from '../components/ResourceCard';
-import { categoriesData, resourcesData, learningGuides } from '../data/resource';
+import { categoriesData, learningGuides } from '../data/data';
 
 export default function Explore() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState('All');
   const [selectedPricing, setSelectedPricing] = useState('All');
+  const [resourcesData, setResourcesData] = useState([]); // Initialize with an empty array or fetch from an API if needed
+  const [loading, setLoading] = useState(true); // State to manage loading status
+  const [error, setError] = useState(null); // State to manage error status
 
+  useEffect(() => {
+  // Fetch resources here
+  async function fetchResources() {
+    try{
+
+      const res = await fetch('/Elevate/data/resources.json')
+      if (!res.ok){
+        throw new Error('failed')
+      }
+
+      const data = await res.json();
+      setResourcesData(data)
+    }catch(err){
+      setError(err.message)
+    }finally{
+      setLoading(false)
+    }
+  }
+  fetchResources();
+  }, []);
   // Filter resources based on search and all filter criteria
   const filteredResources = useMemo(() => {
     return resourcesData.filter((item) => {
       const matchesSearch = 
-        item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchTerm.toLowerCase());
+        item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.category?.toLowerCase().includes(searchTerm.toLowerCase());
 
       const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
       const matchesDifficulty = selectedDifficulty === 'All' || item.difficulty === selectedDifficulty;
@@ -24,7 +47,7 @@ export default function Explore() {
 
       return matchesSearch && matchesCategory && matchesDifficulty && matchesPricing;
     });
-  }, [searchTerm, selectedCategory, selectedDifficulty, selectedPricing]);
+  }, [searchTerm, selectedCategory, selectedDifficulty, selectedPricing,resourcesData]);
 
   const handleResetFilters = () => {
     setSearchTerm('');
@@ -117,7 +140,7 @@ export default function Explore() {
                 <option value="Free">Free</option>
                 <option value="Paid">Paid</option>
               </select>
-            </div>
+            </div> 
           </div>
 
           {/* Reset Button */}
@@ -177,8 +200,55 @@ export default function Explore() {
               <p>Handpicked courses, documentation, and tutorials matching your filters.</p>
             </div>
           </div>
-
-          {filteredResources.length > 0 ? (
+          
+          {loading ? (
+            <div style={{ 
+              background: 'var(--white)', 
+              borderRadius: 'var(--radius)', 
+              padding: '60px 20px', 
+              textAlign: 'center',
+              border: '1px solid var(--border)'
+            }}>
+              <LoaderCircle size={32} className="loading-spinner" style={{ color: 'var(--green)', marginBottom: '16px' }} />
+              
+              <p style={{ color: 'var(--muted)', fontSize: '14px', maxWidth: '400px', margin: '0 auto 20px' }}>
+                Loading...
+              </p>
+              
+            </div>):error ?(
+            <div style={{ 
+              background: 'var(--white)', 
+              borderRadius: 'var(--radius)', 
+              padding: '60px 20px', 
+              textAlign: 'center',
+              border: '1px solid var(--border)'
+            }}>
+              <CircleAlert size={48} style={{ color: 'var(--green)', marginBottom: '16px' }} />
+              <h3 style={{ color: 'var(--navy)', fontSize: '20px', marginBottom: '8px' }}>Unable to load resources</h3>
+              <p style={{ color: 'var(--muted)', fontSize: '14px', maxWidth: '400px', margin: '0 auto 20px' }}>
+                Something went wrong, please try again later
+              </p>
+              
+            </div>):
+          
+          resourcesData.length === 0 ?
+             (
+            <div style={{ 
+              background: 'var(--white)', 
+              borderRadius: 'var(--radius)', 
+              padding: '60px 20px', 
+              textAlign: 'center',
+              border: '1px solid var(--border)'
+            }}>
+              <Compass size={48} style={{ color: 'var(--green)', marginBottom: '16px' }} />
+              <h3 style={{ color: 'var(--navy)', fontSize: '20px', marginBottom: '8px' }}>No resource available</h3>
+              <p style={{ color: 'var(--muted)', fontSize: '14px', maxWidth: '400px', margin: '0 auto 20px' }}>
+                There are currently no learning resources available.
+                Please check back later.
+              </p>
+              
+            </div>
+          ):filteredResources.length > 0 ? (
             <div className="opportunity-grid">
               {filteredResources.map((resource) => (
                 <ResourceCard key={resource.id} resource={resource} />
@@ -215,9 +285,9 @@ export default function Explore() {
           </div>
 
           <div className="opportunity-grid">
-            {learningGuides.map((guide, index) => (
-              <div key={index} className="step-card" style={{ background: 'var(--light-bg)' }}>
-                <div className="step-number">0{index + 1}</div>
+            {learningGuides.map((guide) => (
+              <div key={guide.id} className="step-card" style={{ background: 'var(--light-bg)' }}>
+                <div className="step-number">0{guide.id + 1}</div>
                 <div className="step-icon"><BookMarked size={24} /></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                   <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--green)' }}>{guide.time}</span>

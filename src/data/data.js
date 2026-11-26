@@ -148,18 +148,21 @@ export const resourcesData = [
 
 export const learningGuides = [
   {
+    id: 1,
     title: "Frontend Developer Roadmap",
     time: "6 Weeks",
     description: "A structured curriculum moving from HTML/CSS mastery to advanced React state management.",
     level: "Beginner to Intermediate"
   },
   {
+    id: 2,
     title: "AI & Prompt Engineering Path",
     time: "4 Weeks",
     description: "Fast-track your understanding of integrating AI models and building intelligent user flows.",
     level: "Intermediate"
   },
   {
+    id: 3,
     title: "Cybersecurity Fundamentals",
     time: "5 Weeks",
     description: "Essential defensive guidelines, security auditing, and web vulnerability prevention.",
