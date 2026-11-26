@@ -1,5 +1,5 @@
 
-
+import { Link } from 'react-router-dom';
 
 export default function Hero() {
     return (
@@ -25,9 +25,9 @@ export default function Hero() {
                     </p>
 
                     <div className="hero-actions">
-                        <a href="explore" className="btn btn-primary">
-                            Explore opportunities <span>→</span>
-                        </a>
+                        <Link to="/explore" className="btn btn-primary">
+                          Explore opportunities <span>→</span>
+                        </Link>
                         
                     </div>
 

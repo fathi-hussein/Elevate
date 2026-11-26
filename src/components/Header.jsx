@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import { Link } from "react-router-dom";
 
 export default function Navbar() {
@@ -5,14 +6,14 @@ export default function Navbar() {
         <header className="header">
         <nav className="navbar container">
 
-            <a href="#" className="logo">
+            <Link to="/" className="logo">
                 elev<span>ate.</span>
-            </a>
+            </Link>
 
             <ul className="nav-links">
-                <li><Link to="/" className="active">Home</Link></li>
-                <li><Link to="/explore">Explore</Link></li>
-                <li><Link to="/about">About</Link></li>
+                <li><NavLink  to="/" >Home</NavLink></li>
+                <li><NavLink to="/explore">Explore</NavLink></li>
+                <li><NavLink to="/about">About</NavLink></li>
             </ul>
 
         </nav>
