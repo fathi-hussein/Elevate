@@ -1,59 +1,111 @@
-# Learning Resource Directory
+# Elevate
 
-A community-focused learning resource directory designed to help learners in Kenya discover educational resources and online learning opportunities.
+Elevate is a learning resource platform designed to help learners discover educational resources and online learning opportunities.
 
 ## Project Overview
 
 Finding suitable learning resources can be challenging, especially for beginners who may not know where to start.
 
-This project aims to make learning opportunities easier to discover by organising resources into accessible categories.
+Elevate aims to make learning opportunities easier to discover by organising resources into categories and providing filtering and search functionality.
 
-## Target Users
+## Features
 
-- Students and recent school leavers in Kenya.
-- Beginners interested in developing digital skills.
-- Individuals looking for accessible learning opportunities.
+- Browse learning resources.
+- Search resources by keyword.
+- Filter resources by category, difficulty, and pricing.
+- Fetch resource data from a JSON file.
+- Display loading, empty, and error states.
+- Handle missing resource information without crashing.
 
-## Planned Pages
+## Pages
 
-1. **Home:** Introduction to the platform and featured learning resources.
-2. **Explore Resources:** A collection of learning resources organised into categories.
-3. **About:** Information about the platform and its purpose.
+- **Home:** Introduction to the platform.
+- **Explore:** Browse, search, and filter learning resources.
+- **About:** Information about the platform and its purpose.
 
 ## Technology Stack
 
+- React
+- JavaScript
 - HTML5
 - CSS3
-- JavaScript (planned)
+- JSON
+- Fetch API
+- Git and GitHub
 
 ## Project Structure
 
 ```text
-learning-resource-directory/
-│
+Elevate/
+├── public/
+│   └── data/
+│       └── resources.json
+├── src/
+|   ├── assets/
+│   ├── components/
+│   ├── data/
+|   └── pages/
+|   
 ├── index.html
-├── style.css
+├── package.json
 ├── README.md
-
+└── TESTING.md
 ```
 
 ## Getting Started
 
-1. Clone or download the repository.
-2. Open the project folder.
-3. Open `index.html` in your browser.
+1. Clone the repository:
 
-No installation or build tools are currently required.
+   ```bash
+   git clone https://github.com/fathi-hussein/Elevate.git
+   ```
 
-## Project Scope
+2. Navigate into the project directory:
 
-The project will be developed incrementally throughout the six-week internship, beginning with a semantic HTML page.
+   ```bash
+   cd Elevate
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL provided in your terminal.
+
+## Testing
+
+The application has been tested with different data scenarios, including:
+
+- Normal data loading.
+- Empty data.
+- Missing resource fields.
+- Failed data requests.
+
+Search and filtering functionality were also checked.
+
+See [TESTING.md](./TESTING.md) for the testing details and results.
 
 ## Project Status
 
-**Week 1 – Planning and First HTML Page**
+**Week 4 — Data Fetching and Error Handling**
 
-Currently in development.
+The application now retrieves learning resources from a JSON file and handles different data states.
+
+## Live Demo
+
+https://fathi-hussein.github.io/Elevate/
+
+## Repository
+
+https://github.com/fathi-hussein/Elevate
 
 ## Author
 
