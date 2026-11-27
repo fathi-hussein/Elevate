@@ -152,20 +152,23 @@ export const learningGuides = [
     title: "Frontend Developer Roadmap",
     time: "6 Weeks",
     description: "A structured curriculum moving from HTML/CSS mastery to advanced React state management.",
-    level: "Beginner to Intermediate"
+    level: "Beginner to Intermediate",
+    link: "https://roadmap.sh/frontend"
   },
   {
     id: 2,
     title: "AI & Prompt Engineering Path",
     time: "4 Weeks",
     description: "Fast-track your understanding of integrating AI models and building intelligent user flows.",
-    level: "Intermediate"
+    level: "Intermediate",
+    link: "https://www.deeplearning.ai/short-courses/"
   },
   {
     id: 3,
     title: "Cybersecurity Fundamentals",
     time: "5 Weeks",
     description: "Essential defensive guidelines, security auditing, and web vulnerability prevention.",
-    level: "Beginner"
+    level: "Beginner",
+    link: "https://tryhackme.com/path/outline/presecurity"
   }
 ];

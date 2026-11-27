@@ -18,14 +18,31 @@ The application also handles different data states to keep the interface usable 
 
 Each resource contains the following fields:
 
-- `id` — A unique identifier for the resource.
-- `name` — The resource name.
-- `description` — A short description.
-- `category` — The learning category.
-- `difficulty` — The difficulty level.
+- `id` — Unique resource identifier.
+- `name` — Resource name.
+- `description` — Short resource description.
+- `category` — Learning category.
+- `difficulty` — Difficulty level.
 - `pricing` — Whether the resource is free or paid.
+- `type` — Resource format, such as a course or tutorial.
+- `link` — URL directing users to the resource.
 
-**Data sources and credits:** [Add the sources used for the resource information here.]
+### Source Credits
+
+The resource entries reference these platforms:
+
+- React — https://react.dev
+- MDN Web Docs — https://developer.mozilla.org
+- Coursera — https://www.coursera.org
+- TryHackMe — https://tryhackme.com
+- fast.ai — https://www.fast.ai
+- DeepLearning.AI — https://www.deeplearning.ai
+- Kaggle — https://www.kaggle.com
+- Google Data Analytics — https://grow.google/data-analytics
+- Refactoring UI — https://refactoringui.com
+- GitHub — https://github.com
+
+The resource descriptions are summaries included in the project's JSON records. Some links lead to the provider's main website rather than an exact course page.
 
 ## 3. Data-State Testing
 
@@ -69,7 +86,7 @@ All the checks above passed.
 
 ## 5. Loading and Error Handling
 
-The application now provides different interface states depending on the data request:
+The application provides different interface states depending on the data request:
 
 - **Loading:** Displays a loading indicator while resources are being fetched.
 - **Success:** Displays the retrieved resources.

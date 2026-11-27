@@ -24,6 +24,8 @@ export default function Explore() {
       }
 
       const data = await res.json();
+
+      
       setResourcesData(data)
     }catch(err){
       setError(err.message)
@@ -285,17 +287,27 @@ export default function Explore() {
           </div>
 
           <div className="opportunity-grid">
-            {learningGuides.map((guide) => (
-              <div key={guide.id} className="step-card" style={{ background: 'var(--light-bg)' }}>
+          {learningGuides.map((guide) => (
+            <a
+              href={guide.link}
+              key={guide.id}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="guide-link"
+            >
+              <div className="step-card" style={{ background: 'var(--light-bg)' }}>
                 <div className="step-number">0{guide.id + 1}</div>
                 <div className="step-icon"><BookMarked size={24} /></div>
+          
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                   <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--green)' }}>{guide.time}</span>
                   <span style={{ fontSize: '10px', background: 'var(--white)', padding: '2px 8px', borderRadius: '4px', color: 'var(--muted)' }}>{guide.level}</span>
                 </div>
+
                 <h3>{guide.title}</h3>
                 <p>{guide.description}</p>
               </div>
+            </a>
             ))}
           </div>
         </div>
