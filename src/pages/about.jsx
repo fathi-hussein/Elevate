@@ -1,4 +1,3 @@
-import React from 'react';
 import { Target, Users, Sparkles, CheckCircle2, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 

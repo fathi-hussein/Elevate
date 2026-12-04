@@ -1,5 +1,4 @@
-import React from 'react';
-import { ExternalLink, BookOpen } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 export default function ResourceCard({ resource }) {
   return (
