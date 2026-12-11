@@ -5,7 +5,7 @@ import Home from './pages/home';
 import Explore from './pages/explore';
 import MyLearning from './pages/my-learning';
 import About from './pages/about';
-import './App.css';
+
 
 export default function App() {
   return (
