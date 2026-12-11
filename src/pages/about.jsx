@@ -1,119 +1,130 @@
-import { Target, Users, Sparkles, CheckCircle2, Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Compass, MessageSquareQuote, Target, ExternalLink } from 'lucide-react';
+
+const COMPANION_TOOLS = [
+  {
+    id: 'pathfinder',
+    name: 'Pathfinder',
+    badge: 'Career Exploration',
+    description:
+      'Explore different careers and opportunities before committing to one if you are not sure which path you want to pursue yet.',
+    href: 'https://pathfinder-blond-pi.vercel.app/',
+    cta: 'Open Pathfinder',
+    Icon: Compass,
+  },
+  {
+    id: 'study-buddy',
+    name: 'Study Buddy',
+    badge: 'Q&A Support',
+    description:
+      'Ask questions whenever you get stuck while learning and get clear explanations without losing momentum.',
+    href: 'https://ai-study-buddy-blue.vercel.app/',
+    cta: 'Open Study Buddy',
+    Icon: MessageSquareQuote,
+  },
+  {
+    id: 'focus-board',
+    name: 'Focus Board',
+    badge: 'Daily Consistency',
+    description:
+      'Stay consistent with your daily study sessions, tasks, and long-term momentum.',
+    href: 'https://focus-board-one-nu.vercel.app/',
+    cta: 'Open Focus Board',
+    Icon: Target,
+  },
+];
 
 export default function About() {
   return (
-    <div className="about-page">
-      {/* Hero Section */}
-      <section className="hero" style={{ paddingBottom: '70px' }}>
-        <div className="container">
-          <div className="eyebrow">
-            <span className="status-dot"></span>
+    <div className="font-body text-[#243B53] dark:bg-[#0B2033] dark:text-[#F2F7FA]">
+      {/* A. Header Section */}
+      <section className="bg-light-bg pt-[60px] pb-[60px] md:pt-[85px] dark:bg-[#071624]">
+        <div className="mx-auto w-[min(1160px,90%)]">
+          <div className="mb-6 flex items-center gap-[10px] text-[11px] font-extrabold tracking-[1.5px] text-green dark:text-emerald-400">
+            <span className="h-2 w-2 rounded-full bg-mint" />
             ABOUT ELEVATE
           </div>
-          <h1 style={{ maxWidth: '700px' }}>
-            Empowering the Next Generation of <span>Tech Professionals</span>
+
+          <h1 className="max-w-[700px] font-heading text-[37px] leading-[1.12] font-extrabold tracking-[-2px] text-navy sm:text-[45px] md:text-[clamp(42px,5vw,60px)] md:tracking-[-3px] dark:text-[#F2F7FA]">
+            Built to Help You <span className="text-green dark:text-emerald-400">Learn &amp; Grow</span>
           </h1>
-          <p style={{ color: 'var(--muted)', fontSize: '16px', maxWidth: '580px', marginTop: '16px' }}>
-            Elevate is a curated learning and career discovery platform designed to help self-taught developers, interns, and students navigate the tech industry with confidence.
+
+          <p className="mt-4 max-w-[580px] text-[16px] leading-[1.7] text-muted dark:text-[#9CB3C9]">
+            Elevate brings together curated learning resources and practical
+            companion tools so you can explore career paths, unblock yourself
+            when stuck, and stay consistent every day.
           </p>
-        </div>
-      </section>
 
-      {/* Mission & Vision Section */}
-      <section className="section-padding">
-        <div className="container">
-          <div className="deadline-layout">
-            <div className="deadline-intro">
-              <span className="section-label">OUR MISSION</span>
-              <h2>Building clarity in a noisy digital learning landscape</h2>
-              <p>
-                With thousands of tutorials, courses, and bootcamps available online, knowing where to start and what skills actually matter can be overwhelming. Elevate cuts through the clutter.
-              </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: '600', color: 'var(--navy)' }}>
-                  <CheckCircle2 size={18} style={{ color: 'var(--green)' }} /> Hand-vetted learning resources and roadmaps
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: '600', color: 'var(--navy)' }}>
-                  <CheckCircle2 size={18} style={{ color: 'var(--green)' }} /> Practical focus on modern frontend and tech stacks
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: '600', color: 'var(--navy)' }}>
-                  <CheckCircle2 size={18} style={{ color: 'var(--green)' }} /> Completely free, open, and beginner-friendly community tool
-                </div>
-              </div>
-            </div>
-
-            <div className="deadline-list">
-              <div className="deadline-item" style={{ background: 'var(--light-bg)', border: 'none' }}>
-                <div className="deadline-date" style={{ background: '#E6F5F0', color: 'var(--green)' }}>
-                  <Target size={24} />
-                </div>
-                <div className="deadline-info">
-                  <span className="deadline-category">PURPOSE</span>
-                  <h3>Curated Discovery</h3>
-                  <p>Providing structured resource filtering so learners spend less time searching and more time building.</p>
-                </div>
-              </div>
-
-              <div className="deadline-item" style={{ background: 'var(--light-bg)', border: 'none' }}>
-                <div className="deadline-date" style={{ background: '#E8F0FF', color: '#3157C8' }}>
-                  <Users size={24} />
-                </div>
-                <div className="deadline-info">
-                  <span className="deadline-category" style={{ color: '#3157C8' }}>COMMUNITY</span>
-                  <h3>Built for Learners</h3>
-                  <p>Created as part of an intensive web development internship journey to solve real developer friction points.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Values / How We Help */}
-      <section className="section-padding how-it-works">
-        <div className="container">
-          <div className="center-heading">
-            <span className="section-label">CORE VALUES</span>
-            <h2>What Drives Our Platform</h2>
-            <p>We believe learning software engineering should be transparent, accessible, and structured.</p>
-          </div>
-
-          <div className="steps-grid">
-            <div className="step-card">
-              <div className="step-number">01</div>
-              <div className="step-icon"><Compass size={24} /></div>
-              <h3>Quality Over Quantity</h3>
-              <p>We feature only high-impact documentation, reputable bootcamps, and top-tier tutorials that deliver proven value.</p>
-            </div>
-
-            <div className="step-card">
-              <div className="step-number">02</div>
-              <div className="step-icon"><Sparkles size={24} /></div>
-              <h3>Practical Growth</h3>
-              <p>Every resource is tagged by difficulty, pricing, and domain type so you can match your exact current learning stage.</p>
-            </div>
-
-            <div className="step-card">
-              <div className="step-number">03</div>
-              <div className="step-icon"><Target size={24} /></div>
-              <h3>Continuous Evolution</h3>
-              <p>Constantly updated with fresh developer roadmaps, frontend tools, and modern industry standards.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="cta-section">
-        <div className="container">
-          <div className="cta-content">
-            <span className="section-label">GET STARTED</span>
-            <h2>Ready to accelerate your learning journey?</h2>
-            <p>Jump into our curated resource hub and discover top tools tailored to your goals.</p>
-            <Link to="/explore" className="btn btn-primary" style={{ background: 'var(--mint)', color: 'var(--navy)' }}>
-              Explore Resources Now
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Link
+              to="/explore"
+              className="inline-flex items-center justify-center rounded-[8px] bg-green px-[22px] py-[13px] text-[14px] font-bold text-white transition duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-navy dark:hover:bg-[#153652]"
+            >
+              Explore Resources
             </Link>
+            <Link
+              to="/my-learning"
+              className="inline-flex items-center justify-center rounded-[8px] border border-border bg-white px-[22px] py-[13px] text-[14px] font-bold text-navy transition duration-300 ease-in-out hover:-translate-y-0.5 hover:border-mint dark:border-[#1B3B56] dark:bg-[#102B42] dark:text-[#F2F7FA] dark:hover:border-emerald-400/60"
+            >
+              Go to My Learning
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* B. Companion Tools Grid */}
+      <section className="py-[65px] md:py-[90px] dark:bg-[#0B2033]">
+        <div className="mx-auto w-[min(1160px,90%)]">
+          <div className="mb-10 max-w-[600px]">
+            <span className="text-[11px] font-extrabold tracking-[1.5px] text-green dark:text-emerald-400">
+              COMPANION APPS
+            </span>
+            <h2 className="my-[10px] font-heading text-[clamp(26px,3vw,35px)] leading-[1.25] font-bold tracking-[-1px] text-navy dark:text-[#F2F7FA]">
+              Tools for Every Stage of Your Journey
+            </h2>
+            <p className="text-[14px] text-muted dark:text-[#9CB3C9]">
+              Switch between career discovery, instant study help, and daily
+              consistency tracking whenever you need them.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {COMPANION_TOOLS.map(({ id, name, badge, description, href, cta, Icon }) => (
+              <div
+                key={id}
+                className="flex flex-col justify-between rounded-[14px] border border-border bg-white p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(16,42,67,0.07)] dark:border-[#1B3B56] dark:bg-[#102B42] dark:hover:shadow-[0_12px_35px_rgba(0,0,0,0.35)]"
+              >
+                <div>
+                  <div className="mb-5 flex items-center justify-between gap-2">
+                    <div className="grid h-[48px] w-[48px] place-items-center rounded-[12px] bg-[#E6F5F0] text-green dark:bg-[#153652] dark:text-emerald-400">
+                      <Icon size={22} />
+                    </div>
+                    <span className="rounded-[4px] bg-light-bg px-2.5 py-1 text-[10px] font-bold text-green dark:bg-[#153652] dark:text-emerald-300">
+                      {badge}
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading text-[20px] font-bold text-navy dark:text-[#F2F7FA]">
+                    {name}
+                  </h3>
+
+                  <p className="mt-2.5 text-[13px] leading-[1.8] text-muted dark:text-[#9CB3C9]">
+                    {description}
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-border pt-4 dark:border-[#1B3B56]">
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-bold text-green transition hover:text-navy dark:text-emerald-400 dark:hover:text-[#F2F7FA]"
+                  >
+                    {cta} <ExternalLink size={15} />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

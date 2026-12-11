@@ -16,6 +16,18 @@
     <meta name="author" content="Fathi Hussein" />
 
     <link rel="icon" type="image/svg+xml" href="/Elevate/favicon.svg" />
+
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('elevate_theme_v1');
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
 
   <body>
