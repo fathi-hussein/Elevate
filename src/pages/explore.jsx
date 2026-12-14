@@ -32,7 +32,7 @@ export default function Explore() {
   const [error, setError] = useState(null);
 
   const fetchResources = useCallback(async () => {
-    const res = await fetch('/Elevate/data/resources.json');
+    const res = await fetch('/data/resources.json');
 
     if (!res.ok) {
       throw new Error('Failed to load resources');
